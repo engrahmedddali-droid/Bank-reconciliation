@@ -1,0 +1,4 @@
+Posting Date,Narration,Ref,Debit,Credit,Currency
+01/12/2026,ABC Customer Receipt,RCPT-001,10000.00,,PKR
+02/12/2026,Supplier Payment,PAY-002,,2500.00,PKR
+03/12/2026,Monthly bank fee,,,150.00,PKR
