@@ -71,11 +71,19 @@ st.markdown(
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:hover { background:rgba(255,255,255,.08); }
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) {
       background:rgba(15,139,141,.23); border:1px solid rgba(69,205,194,.26); }
+    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label > div:first-child { display:none; }
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label p { color:#FFFFFF !important; font-weight:650; }
     .sidebar-status { margin-top:24px; padding:13px; border:1px solid rgba(226,238,247,.16);
       background:rgba(255,255,255,.05); border-radius:12px; }
     .sidebar-status-title { color:#FFFFFF; font-size:11px; font-weight:800; }
-    .sidebar-status-copy { color:#B4C7D6; font-size:10px; line-height:1.45; margin-top:5px; }
+    .sidebar-status-copy { color:#B4C7D6; font-size:10px; line-height:1.45; margin-top:5px; display:flex; align-items:center; gap:6px; }
+    .sidebar-status-dot { width:7px; height:7px; border-radius:50%; display:inline-block; flex-shrink:0; }
+    [data-testid="stSidebar"] .stButton > button { background:rgba(255,255,255,.07); color:#FFFFFF;
+      border:1px solid rgba(226,238,247,.25); border-radius:10px; font-weight:650; margin-top:10px; }
+    [data-testid="stSidebar"] .stButton > button:hover:not(:disabled) { background:rgba(15,139,141,.28);
+      border-color:rgba(69,205,194,.45); color:#FFFFFF; }
+    [data-testid="stSidebar"] .stButton > button:disabled { background:rgba(255,255,255,.03);
+      color:#9FB4C7; border-color:rgba(226,238,247,.12); opacity:1; }
 
     /* Main header and page headings */
     .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px;
@@ -133,6 +141,11 @@ st.markdown(
     div[data-testid="stAlert"] { border-radius:10px; }
     div[data-testid="stProgress"] > div > div > div { background:var(--teal); }
     .review-label { font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:800; letter-spacing:.08em; }
+    .step-card { background:var(--white); border:1px solid var(--line); border-radius:12px; padding:15px 16px; height:100%; }
+    .step-badge { width:26px; height:26px; border-radius:8px; background:var(--teal-soft); color:var(--teal);
+      font:800 12px 'Manrope',sans-serif; display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px; }
+    .step-title { font:750 13px 'Manrope',sans-serif; color:var(--navy); margin-bottom:4px; }
+    .step-copy { color:var(--muted); font-size:11px; line-height:1.5; }
 
     @media (max-width:900px) {
       .block-container { padding:1.1rem 1rem 2rem; }
@@ -618,14 +631,36 @@ def _render_dashboard() -> None:
         "A clear view of transaction coverage, review workload and exceptions across your latest reconciliation.",
     )
     if not st.session_state.processing_complete:
+        if not is_configured():
+            st.error("Groq is not configured. Add `GROQ_API_KEY` and `GROQ_MODEL` to Streamlit Secrets.")
+        placeholder_cols = st.columns(5, gap="medium")
+        placeholder_cards = [
+            ("Total Transactions", "—", "Awaiting upload", "▤"),
+            ("Matched", "—", "4-pass engine", "✓"),
+            ("Unmatched", "—", "Exceptions to review", "↗"),
+            ("Duplicates", "—", "Flagged rows", "⧉"),
+            ("Match Rate", "—", "Coverage %", "%"),
+        ]
+        for col, item in zip(placeholder_cols, placeholder_cards):
+            with col:
+                _kpi_card(*item)
+        st.write("")
         with st.container(border=True):
-            st.markdown("### Your workspace is ready")
-            st.write("Upload a bank statement and an ERP or general-ledger file to begin. Fincept will interpret both files, run the four sequential matching passes and prepare a finance review workpaper.")
-            if is_configured():
-                st.success("Groq document interpretation is configured.")
-            else:
-                st.error("Groq is not configured. Add GROQ_API_KEY and GROQ_MODEL in Streamlit Cloud → App settings → Secrets.")
-            st.info("Select **Upload Files** in the sidebar to start your first reconciliation.")
+            st.markdown("#### How it works")
+            step_cols = st.columns(3, gap="medium")
+            steps = [
+                ("1", "Upload Files", "Upload your bank statement and ERP/ledger file (PDF, Excel, or CSV)."),
+                ("2", "Reconciliation", "Fincept extracts tables and runs the 4 sequential matching passes."),
+                ("3", "Review & Reports", "Approve or reject matches and export your Excel workpaper."),
+            ]
+            for col, (num, title, copy) in zip(step_cols, steps):
+                with col:
+                    st.markdown(
+                        f'<div class="step-card"><div class="step-badge">{num}</div>'
+                        f'<div class="step-title">{title}</div>'
+                        f'<div class="step-copy">{copy}</div></div>',
+                        unsafe_allow_html=True,
+                    )
         return
 
     summary = _summary()
@@ -1037,10 +1072,13 @@ with st.sidebar:
         format_func=lambda value: f"{page_icons[value]}   {value}",
         label_visibility="visible",
     )
+    groq_dot = "#36B6AD" if is_configured() else "#E05A5A"
+    groq_text = "AI Engine: Ready (Groq)" if is_configured() else "AI Engine: Not configured"
     st.markdown(
         '<div class="sidebar-status"><div class="sidebar-status-title">WORKSPACE STATUS</div>'
         + ('<div class="sidebar-status-copy">● Reconciliation data is loaded in this session.</div>' if st.session_state.processing_complete
            else '<div class="sidebar-status-copy">○ No active reconciliation. Upload files to get started.</div>')
+        + f'<div class="sidebar-status-copy"><span class="sidebar-status-dot" style="background:{groq_dot}"></span>{groq_text}</div>'
         + '</div>',
         unsafe_allow_html=True,
     )
