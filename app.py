@@ -21,6 +21,8 @@ from exception_manager import build_exceptions
 from reconciliation import reconcile_detailed, validate_match_group
 from report_export import build_excel_report
 
+import utils.transport
+import utils.session
 st.set_page_config(
     page_title="Fincept | Finance Reconciliation",
     page_icon="⇄",
@@ -191,13 +193,17 @@ st.markdown(
       .metric-value { font-size:23px; }
     }
     @media (max-width:640px) {
+      html, body, .stApp { overflow-x:hidden; }
       [data-testid="stSidebar"] { min-width:0; }
-      .block-container { padding:.85rem .7rem 1.5rem; }
+      .block-container { padding:.85rem .75rem 1.5rem; max-width:100%; }
+      .topbar { flex-wrap:wrap; gap:8px; padding-bottom:12px; margin-bottom:16px; }
       .topbar-chip { display:none; }
       .page-title { font-size:21px; }
-      .metric-card { min-height:100px; }
+      .metric-card { min-height:auto; margin-bottom:8px; }
       .metric-value { font-size:21px; }
-      [data-testid="stDataFrame"] { font-size:11px; }
+      .step-card, .panel { margin-bottom:8px; }
+      [data-testid="stHorizontalBlock"] { flex-wrap:wrap; gap:.75rem; }
+      [data-testid="stDataFrame"] { font-size:11px; max-width:100%; overflow-x:auto; }
     }
     </style>
     """,
@@ -661,6 +667,10 @@ def _page_heading(eyebrow: str, title: str, subtitle: str) -> None:
     )
 
 
+def _go_to_page(page: str) -> None:
+    st.session_state.active_page = page
+
+
 def _render_dashboard() -> None:
     _page_heading(
         "Finance operations / Overview",
@@ -686,9 +696,14 @@ def _render_dashboard() -> None:
             with h_left:
                 st.markdown("#### How it works")
             with h_right:
-                if st.button("Upload Files", type="primary", use_container_width=True, key="dash_empty_upload_btn"):
-                    st.session_state.active_page = "Upload Files"
-                    st.rerun()
+                st.button(
+                    "Upload Files",
+                    type="primary",
+                    use_container_width=True,
+                    key="dash_empty_upload_btn",
+                    on_click=_go_to_page,
+                    args=("Upload Files",),
+                )
             step_cols = st.columns(3, gap="medium")
             steps = [
                 ("1", "Upload Files", "Upload your bank statement and ERP/ledger file (PDF, Excel, or CSV)."),
@@ -726,13 +741,22 @@ def _render_dashboard() -> None:
     st.write("")
     q1, q2, _ = st.columns([1.1, 1.2, 2.7])
     with q1:
-        if st.button("Upload New Files", use_container_width=True, key="dash_pop_upload_btn"):
-            st.session_state.active_page = "Upload Files"
-            st.rerun()
+        st.button(
+            "Upload New Files",
+            use_container_width=True,
+            key="dash_pop_upload_btn",
+            on_click=_go_to_page,
+            args=("Upload Files",),
+        )
     with q2:
-        if st.button("Go to Reconciliation", type="primary", use_container_width=True, key="dash_pop_recon_btn"):
-            st.session_state.active_page = "Reconciliation"
-            st.rerun()
+        st.button(
+            "Go to Reconciliation",
+            type="primary",
+            use_container_width=True,
+            key="dash_pop_recon_btn",
+            on_click=_go_to_page,
+            args=("Reconciliation",),
+        )
 
     st.write("")
     chart_col, activity_col = st.columns([1.35, 1], gap="large")
@@ -878,9 +902,14 @@ def _render_reconciliation() -> None:
             )
             _, cta_col, _ = st.columns([1.4, 1, 1.4])
             with cta_col:
-                if st.button("Upload Files", type="primary", use_container_width=True, key="recon_empty_upload_btn"):
-                    st.session_state.active_page = "Upload Files"
-                    st.rerun()
+                st.button(
+                    "Upload Files",
+                    type="primary",
+                    use_container_width=True,
+                    key="recon_empty_upload_btn",
+                    on_click=_go_to_page,
+                    args=("Upload Files",),
+                )
             st.write("")
             preview_cols = st.columns(3, gap="medium")
             previews = [
@@ -954,9 +983,13 @@ def _render_reports() -> None:
         with st.container(border=True):
             st.markdown("#### No workpaper ready yet")
             st.write("Finish a reconciliation to export your detailed Excel workpaper (Summary, Matched, Unmatched, and Audit Log).")
-            if st.button("Upload Files", type="primary", key="reports_empty_upload_btn"):
-                st.session_state.active_page = "Upload Files"
-                st.rerun()
+            st.button(
+                "Upload Files",
+                type="primary",
+                key="reports_empty_upload_btn",
+                on_click=_go_to_page,
+                args=("Upload Files",),
+            )
         return
 
     summary = _summary()
