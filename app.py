@@ -32,20 +32,20 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
     :root {
-      --navy:#102A43; --navy-2:#173F5F; --teal:#0F8B8D; --teal-dark:#087477;
-      --teal-soft:#E5F4F3; --ink:#183247; --muted:#65798B; --line:#E2EAF0;
-      --canvas:#F4F7FA; --white:#FFFFFF; --green:#147D58; --green-bg:#E7F5EF;
+      --navy:#102B43; --navy-2:#173F5F; --teal:#159E9A; --teal-dark:#0F807C; --emerald:#16A085;
+      --teal-soft:#E6F6F5; --ink:#172B3A; --muted:#5A6F82; --line:#E2EAF0;
+      --canvas:#F5F8FA; --white:#FFFFFF; --green:#16A085; --green-bg:#E7F5EF;
       --amber:#A76512; --amber-bg:#FFF3E3; --red:#B93838; --red-bg:#FCECEC;
       --grey-bg:#EEF2F6;
     }
-    html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
+    html, body, [class*="css"] { font-family:'Inter',sans-serif; }
     .stApp { background:var(--canvas); color:var(--ink); }
     [data-testid="stHeader"] { background:transparent; }
     [data-testid="stToolbar"] { right:1.2rem; }
     .block-container { max-width:1500px; padding-top:1.55rem; padding-bottom:3rem; }
-    h1,h2,h3 { font-family:'Manrope',sans-serif !important; color:var(--navy) !important; letter-spacing:-.025em; }
+    h1,h2,h3 { font-family:'Inter',sans-serif !important; color:var(--navy) !important; letter-spacing:-.025em; }
     h1 { font-size:1.9rem !important; font-weight:800 !important; }
     h2 { font-size:1.32rem !important; font-weight:800 !important; }
     h3 { font-size:1.03rem !important; font-weight:750 !important; }
@@ -71,7 +71,8 @@ st.markdown(
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:hover { background:rgba(255,255,255,.08); }
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked) {
       background:rgba(15,139,141,.23); border:1px solid rgba(69,205,194,.26); }
-    [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label > div:first-child { display:none; }
+    [data-testid="stSidebar"] [data-testid="stRadio"] input[type="radio"] { display:none !important; }
+    [data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"] > div:first-child { display:none !important; }
     [data-testid="stSidebar"] [data-testid="stRadio"] div[role="radiogroup"] label p { color:#FFFFFF !important; font-weight:650; }
     .sidebar-status { margin-top:24px; padding:13px; border:1px solid rgba(226,238,247,.16);
       background:rgba(255,255,255,.05); border-radius:12px; }
@@ -99,8 +100,9 @@ st.markdown(
     /* Cards and status */
     [data-testid="stVerticalBlockBorderWrapper"] { background:var(--white); border:1px solid var(--line);
       border-radius:15px; box-shadow:0 4px 16px rgba(16,42,67,.035); }
-    .metric-card { background:#FFFFFF; border:1px solid var(--line); border-radius:15px; padding:15px 16px;
-      min-height:122px; box-shadow:0 4px 15px rgba(16,42,67,.035); }
+    .metric-card { background:#FFFFFF; border:1px solid var(--line); border-top:3px solid var(--teal); border-radius:15px; padding:15px 16px;
+      min-height:122px; box-shadow:0 4px 15px rgba(16,42,67,.035); transition:transform .15s ease, box-shadow .15s ease; }
+    .metric-card:hover { transform:translateY(-2px); box-shadow:0 8px 22px rgba(16,42,67,.07); }
     .metric-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
     .metric-label { font-size:10px; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:.07em; }
     .metric-icon { width:31px; height:31px; display:flex; justify-content:center; align-items:center; border-radius:10px;
@@ -110,7 +112,7 @@ st.markdown(
     .panel { background:#FFFFFF; border:1px solid var(--line); border-radius:15px; padding:17px 18px;
       box-shadow:0 4px 16px rgba(16,42,67,.025); }
     .panel-title { font:750 14px 'Manrope',sans-serif; color:var(--navy); margin-bottom:5px; }
-    .panel-copy { color:var(--muted); font-size:11px; line-height:1.5; }
+    .panel-copy { color:#3B5266; font-size:12px; line-height:1.5; }
     .status-strip { border:1px solid #CDE7E3; background:#EFF8F6; border-radius:12px; padding:11px 14px;
       color:#155E5B; font-size:12px; }
     .status-legend { display:flex; gap:13px; flex-wrap:wrap; margin:4px 0 13px; }
@@ -119,18 +121,41 @@ st.markdown(
     .upload-heading { display:flex; align-items:center; gap:10px; font:750 14px 'Manrope',sans-serif; color:var(--navy); margin-bottom:5px; }
     .upload-icon { width:36px; height:36px; border-radius:11px; background:var(--teal-soft); color:var(--teal-dark);
       display:flex; align-items:center; justify-content:center; font-size:18px; }
-    .upload-hint { color:var(--muted); font-size:11px; margin-bottom:12px; line-height:1.45; }
-    [data-testid="stFileUploader"] { border:1px dashed #B7C9D5; border-radius:11px; background:#FAFCFD; padding:8px; }
-    [data-testid="stFileUploader"] section { padding:8px; }
-    [data-testid="stFileUploader"] button { border-radius:8px; }
-    .small-note { color:var(--muted); font-size:10px; line-height:1.5; }
+    .upload-hint { color:#3B5266; font-size:12px; margin-bottom:12px; line-height:1.5; }
+    [data-testid="stFileUploader"] { border:1.5px dashed #7CC4C2; border-radius:12px; background:#F2FAF9; padding:10px; }
+    [data-testid="stFileUploader"] section { padding:10px; }
+    [data-testid="stFileUploader"] small { color:#4A6275 !important; font-size:11px !important; }
+    [data-testid="stFileUploader"] button { background:var(--teal) !important; color:#FFFFFF !important;
+      border:none !important; border-radius:9px !important; font-weight:700 !important; padding:6px 14px !important; }
+    [data-testid="stFileUploader"] button * { color:#FFFFFF !important; }
+    [data-testid="stFileUploader"] button:hover { background:var(--teal-dark) !important; color:#FFFFFF !important; }
+    .small-note { color:#3B5266; font-size:11px; line-height:1.5; }
     .footer-note { border-top:1px solid var(--line); margin-top:34px; padding-top:13px; color:var(--muted); font-size:10px; }
 
     /* Inputs, buttons, tables */
     .stButton > button, .stDownloadButton > button { border-radius:10px; min-height:42px; font-weight:750;
       border:1px solid #D7E2E9; transition:all .15s ease; }
-    .stButton > button[kind="primary"] { background:var(--navy); border-color:var(--navy); color:white; }
-    .stButton > button[kind="primary"]:hover { background:var(--teal-dark); border-color:var(--teal-dark); color:white; }
+    .stButton > button[kind="primary"] { background:var(--teal) !important; border-color:var(--teal) !important; color:#FFFFFF !important; }
+    .stButton > button[kind="primary"]:hover { background:var(--teal-dark) !important; border-color:var(--teal-dark) !important; color:#FFFFFF !important; }
+    .stButton > button[kind="primary"]:not(:disabled) p, .stDownloadButton > button p { color:#FFFFFF !important; }
+    .stButton > button:disabled {
+      background:#E2EAF0 !important; border-color:#CBD5E1 !important; color:#64748B !important;
+      opacity:1 !important; cursor:not-allowed !important; }
+    .stButton > button:disabled p { color:#64748B !important; }
+    .stButton > button[kind="primary"]:disabled {
+      background:var(--teal) !important; border-color:var(--teal) !important; color:#FFFFFF !important;
+      opacity:0.65 !important; cursor:not-allowed !important; }
+    .stButton > button[kind="primary"]:disabled p { color:#FFFFFF !important; }
+    [data-testid="stSidebar"] .stButton > button,
+    [data-testid="stSidebar"] .stButton > button:disabled {
+      background:rgba(255,255,255,.08) !important; border:1px solid rgba(226,238,247,.25) !important;
+      color:#DCE8F1 !important; opacity:1 !important; }
+    [data-testid="stSidebar"] .stButton > button:disabled {
+      color:#9FB5C7 !important; border-color:rgba(226,238,247,.16) !important; }
+    [data-testid="stSidebar"] .stButton > button:hover:not(:disabled) {
+      background:rgba(15,139,141,.28) !important; border-color:#36B6AD !important; color:#FFFFFF !important; }
+    [data-testid="stSidebar"] .stButton > button p,
+    [data-testid="stSidebar"] .stButton > button:disabled p { color:inherit !important; }
     .stDownloadButton > button { background:var(--teal); border-color:var(--teal); color:white; }
     .stDownloadButton > button:hover { background:var(--teal-dark); border-color:var(--teal-dark); color:white; }
     .stButton > button:focus, .stDownloadButton > button:focus { box-shadow:0 0 0 3px rgba(15,139,141,.18); }
@@ -141,11 +166,23 @@ st.markdown(
     div[data-testid="stAlert"] { border-radius:10px; }
     div[data-testid="stProgress"] > div > div > div { background:var(--teal); }
     .review-label { font-size:10px; color:var(--muted); text-transform:uppercase; font-weight:800; letter-spacing:.08em; }
-    .step-card { background:var(--white); border:1px solid var(--line); border-radius:12px; padding:15px 16px; height:100%; }
+    .step-card { background:var(--white); border:1px solid var(--line); border-top:3px solid var(--teal); border-radius:12px; padding:15px 16px; height:100%; margin-bottom:6px; transition:transform .15s ease, box-shadow .15s ease; }
+    .step-card:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(16,42,67,.06); }
     .step-badge { width:26px; height:26px; border-radius:8px; background:var(--teal-soft); color:var(--teal);
       font:800 12px 'Manrope',sans-serif; display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px; }
     .step-title { font:750 13px 'Manrope',sans-serif; color:var(--navy); margin-bottom:4px; }
-    .step-copy { color:var(--muted); font-size:11px; line-height:1.5; }
+    .sidebar-profile { margin-top:20px; padding:12px; border-top:1px solid rgba(226,238,247,.15);
+      display:flex; align-items:center; gap:10px; }
+    .sidebar-avatar { width:34px; height:34px; border-radius:10px; background:rgba(21,158,154,.25);
+      border:1px solid rgba(21,158,154,.5); color:#FFFFFF; font:700 12px 'Inter',sans-serif;
+      display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .sidebar-profile-name { color:#FFFFFF; font-size:12px; font-weight:700; line-height:1.2; }
+    .sidebar-profile-role { color:#9FB5C7; font-size:10px; margin-top:2px; }
+    .file-meta-pill { display:inline-flex; align-items:center; gap:8px; padding:6px 11px; border-radius:8px;
+      background:var(--green-bg); color:var(--green); font-size:12px; font-weight:600; margin-top:6px; }
+    .empty-hero { text-align:center; padding:14px 12px 6px; }
+    .empty-hero-icon { width:48px; height:48px; border-radius:14px; background:var(--teal-soft); color:var(--teal);
+      display:inline-flex; align-items:center; justify-content:center; margin-bottom:10px; }
 
     @media (max-width:900px) {
       .block-container { padding:1.1rem 1rem 2rem; }
@@ -633,20 +670,25 @@ def _render_dashboard() -> None:
     if not st.session_state.processing_complete:
         if not is_configured():
             st.error("Groq is not configured. Add `GROQ_API_KEY` and `GROQ_MODEL` to Streamlit Secrets.")
-        placeholder_cols = st.columns(5, gap="medium")
+        placeholder_cols = st.columns(4, gap="medium")
         placeholder_cards = [
             ("Total Transactions", "—", "Awaiting upload", "▤"),
-            ("Matched", "—", "4-pass engine", "✓"),
-            ("Unmatched", "—", "Exceptions to review", "↗"),
-            ("Duplicates", "—", "Flagged rows", "⧉"),
-            ("Match Rate", "—", "Coverage %", "%"),
+            ("Matched Transactions", "—", "4-pass engine", "✓"),
+            ("Unmatched Transactions", "—", "Exceptions to review", "↗"),
+            ("Reconciliation Accuracy", "—", "Coverage %", "%"),
         ]
         for col, item in zip(placeholder_cols, placeholder_cards):
             with col:
                 _kpi_card(*item)
         st.write("")
         with st.container(border=True):
-            st.markdown("#### How it works")
+            h_left, h_right = st.columns([3, 1], vertical_alignment="center")
+            with h_left:
+                st.markdown("#### How it works")
+            with h_right:
+                if st.button("Upload Files", type="primary", use_container_width=True, key="dash_empty_upload_btn"):
+                    st.session_state.active_page = "Upload Files"
+                    st.rerun()
             step_cols = st.columns(3, gap="medium")
             steps = [
                 ("1", "Upload Files", "Upload your bank statement and ERP/ledger file (PDF, Excel, or CSV)."),
@@ -661,25 +703,56 @@ def _render_dashboard() -> None:
                         f'<div class="step-copy">{copy}</div></div>',
                         unsafe_allow_html=True,
                     )
+            st.markdown('<div style="padding-bottom:18px;"></div>', unsafe_allow_html=True)
         return
 
     summary = _summary()
     total_rows = summary["bank_transaction_count"] + summary["ledger_transaction_count"]
     matched_rows = summary["matched_bank_rows"] + summary["matched_ledger_rows"]
     unmatched_rows = max(total_rows - matched_rows, 0)
-    duplicate_ids = _duplicate_transaction_ids()
-    duplicate_count = len(duplicate_ids)
+    accuracy = summary["approved_row_completion_percent"]
 
     cols = st.columns(4, gap="medium")
     cards = [
-        ("Total transactions", total_rows, f"{summary['bank_transaction_count']} bank · {summary['ledger_transaction_count']} ERP", "▤"),
-        ("Matched transactions", matched_rows, "Approved and allocated rows", "✓"),
-        ("Unmatched transactions", unmatched_rows, "Includes items awaiting review", "↗"),
-        ("Duplicate transactions", duplicate_count, "Flagged for finance investigation", "⧉"),
+        ("Total Transactions", total_rows, f"{summary['bank_transaction_count']} bank · {summary['ledger_transaction_count']} ERP", "▤"),
+        ("Matched Transactions", matched_rows, "Approved and allocated rows", "✓"),
+        ("Unmatched Transactions", unmatched_rows, "Includes items awaiting review", "↗"),
+        ("Reconciliation Accuracy", f"{accuracy:.1f}%", summary["reconciliation_status"], "%"),
     ]
     for col, item in zip(cols, cards):
         with col:
             _kpi_card(*item)
+
+    st.write("")
+    q1, q2, _ = st.columns([1.1, 1.2, 2.7])
+    with q1:
+        if st.button("Upload New Files", use_container_width=True, key="dash_pop_upload_btn"):
+            st.session_state.active_page = "Upload Files"
+            st.rerun()
+    with q2:
+        if st.button("Go to Reconciliation", type="primary", use_container_width=True, key="dash_pop_recon_btn"):
+            st.session_state.active_page = "Reconciliation"
+            st.rerun()
+
+    st.write("")
+    chart_col, activity_col = st.columns([1.35, 1], gap="large")
+    with chart_col:
+        with st.container(border=True):
+            st.markdown("#### Matched vs unmatched transactions")
+            chart_df = pd.DataFrame(
+                {"Transactions": [matched_rows, unmatched_rows]},
+                index=["Matched", "Unmatched"],
+            )
+            st.bar_chart(chart_df, color="#159E9A", height=220)
+    with activity_col:
+        with st.container(border=True):
+            st.markdown("#### Recent reconciliation activity")
+            history = st.session_state.get("reviewer_history", [])
+            if history:
+                for entry in reversed(history[-4:]):
+                    st.caption(f"**{entry.get('action', 'Action')}** · {entry.get('item_id', '')} — {entry.get('timestamp', '')}")
+            else:
+                st.caption("No reviewer actions recorded yet in this session.")
 
     st.write("")
     left, right = st.columns([1.45, 1], gap="large")
@@ -791,7 +864,38 @@ def _render_reconciliation() -> None:
         "Review suggested matches, resolve exceptions and inspect the source transactions behind every decision.",
     )
     if not st.session_state.processing_complete:
-        st.info("No reconciliation is available yet. Upload both source files and run Analyze & reconcile first.")
+        with st.container(border=True):
+            st.markdown(
+                '<div class="empty-hero">'
+                '<div class="empty-hero-icon">'
+                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'
+                '<path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></div>'
+                '<h4>No reconciliation ready yet</h4>'
+                '<p style="color:#5A6F82;font-size:13px;margin-bottom:14px;">'
+                'Upload your bank statement and ERP/ledger file to run the 4-pass matching engine.</p>'
+                '</div>',
+                unsafe_allow_html=True,
+            )
+            _, cta_col, _ = st.columns([1.4, 1, 1.4])
+            with cta_col:
+                if st.button("Upload Files", type="primary", use_container_width=True, key="recon_empty_upload_btn"):
+                    st.session_state.active_page = "Upload Files"
+                    st.rerun()
+            st.write("")
+            preview_cols = st.columns(3, gap="medium")
+            previews = [
+                ("1. Upload bank & ERP files", "Import PDF, Excel, or CSV exports with automatic layout detection."),
+                ("2. Analyze & match", "Run Pass 1–4 sequential matching across amounts, dates, and references."),
+                ("3. Review & approve", "Inspect side-by-side lines, resolve exceptions, and export workpapers."),
+            ]
+            for col, (title, copy) in zip(preview_cols, previews):
+                with col:
+                    st.markdown(
+                        f'<div class="panel"><div class="panel-title">{title}</div>'
+                        f'<div class="panel-copy">{copy}</div></div>',
+                        unsafe_allow_html=True,
+                    )
+            st.markdown('<div style="padding-bottom:14px;"></div>', unsafe_allow_html=True)
         return
 
     summary = _summary()
@@ -844,10 +948,15 @@ def _render_reports() -> None:
     _page_heading(
         "Finance operations / Output centre",
         "Reports & workpapers",
-        "Generate a detailed Excel workpaper that gives finance reviewers the evidence, controls and decisions in one place.",
+        "Generate a detailed Excel workpaper that gives finance reviewers complete evidence, controls, and decisions in one place.",
     )
     if not st.session_state.processing_complete:
-        st.info("Complete a reconciliation before generating its Excel workpaper.")
+        with st.container(border=True):
+            st.markdown("#### No workpaper ready yet")
+            st.write("Finish a reconciliation to export your detailed Excel workpaper (Summary, Matched, Unmatched, and Audit Log).")
+            if st.button("Upload Files", type="primary", key="reports_empty_upload_btn"):
+                st.session_state.active_page = "Upload Files"
+                st.rerun()
         return
 
     summary = _summary()
@@ -958,7 +1067,8 @@ def _render_upload_files() -> None:
                 st.session_state.bank_upload_bytes = bank_file.getvalue()
                 st.session_state.bank_upload_name = bank_file.name
             if st.session_state.get("bank_upload_name"):
-                st.success(f"Selected: {st.session_state.bank_upload_name}")
+                size_kb = len(st.session_state.get("bank_upload_bytes") or b"") / 1024
+                st.markdown(f'<div class="file-meta-pill">✓ {st.session_state.bank_upload_name} ({size_kb:.1f} KB) · Ready</div>', unsafe_allow_html=True)
             else:
                 st.caption("No bank statement selected.")
 
@@ -971,7 +1081,8 @@ def _render_upload_files() -> None:
                 st.session_state.ledger_upload_bytes = ledger_file.getvalue()
                 st.session_state.ledger_upload_name = ledger_file.name
             if st.session_state.get("ledger_upload_name"):
-                st.success(f"Selected: {st.session_state.ledger_upload_name}")
+                size_kb = len(st.session_state.get("ledger_upload_bytes") or b"") / 1024
+                st.markdown(f'<div class="file-meta-pill">✓ {st.session_state.ledger_upload_name} ({size_kb:.1f} KB) · Ready</div>', unsafe_allow_html=True)
             else:
                 st.caption("No ERP ledger selected.")
 
@@ -1088,6 +1199,12 @@ with st.sidebar:
         disabled=not st.session_state.processing_complete,
         on_click=_start_new_reconciliation,
     )
+    st.markdown(
+        '<div class="sidebar-profile"><div class="sidebar-avatar">FC</div>'
+        '<div><div class="sidebar-profile-name">Finance Controller</div>'
+        '<div class="sidebar-profile-role">Finance Operations · MVP</div></div></div>',
+        unsafe_allow_html=True,
+    )
 
 # -------------------------------- app header --------------------------------
 st.markdown(
@@ -1107,6 +1224,6 @@ elif active_page == "Reports":
     _render_reports()
 
 st.markdown(
-    '<div class="footer-note">Fincept is a financial decision-support tool. Groq interprets document layouts; Python performs financial calculations and sequential transaction matching. Pass 1 unique exact matches may be auto-approved; Passes 2–4 require finance review. Results and reviewer history are session-based in this MVP. Export the Excel workpaper before ending the session.</div>',
+    '<div class="footer-note">Fincept · AI interprets layouts · Python performs all financial calculations · Session-based MVP</div>',
     unsafe_allow_html=True,
 )
